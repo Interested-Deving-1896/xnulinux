@@ -66,3 +66,14 @@ Preserve upstream per-file SPDX and provenance boundaries. Do not bundle or redi
 ## Support statement
 
 Architecture/hardware-agnostic framework design is a goal; universal hosted-XNU runtime support is not an assumption. Each architecture and hardware profile must earn its own support state through reproducible evidence.
+
+## Host operating-system boundary
+
+The current project is specifically an XNU-on-Linux design. Its FKI and XNU modules, Linux host calls, module ABI, memory/CMA services, CPU-thread model, and boot/lifecycle tooling depend on a Linux host. Making the control plane and capability schema portable does **not** make these kernel modules portable to FreeBSD or ravynOS.
+
+- **Linux host:** the existing xnulinux execution lane; qualify each Linux kernel/hardware profile independently.
+- **FreeBSD host:** unsupported by this architecture. A native FreeBSD host adapter would require a separately designed host-services interface and kernel integration; it is not achieved by renaming or forking the Linux modules.
+- **ravynOS:** a distinct native Darwin/XNU operating-system target with its own kernel, kernel extensions, SDK/build graph, root layout, and EFI boot flow. xnulinux's Linux-hosted XNU module is not a ravynOS component.
+- **Portable reuse:** schemas, source/provenance metadata, static analysis, and unprivileged tools may be shared only after their OS assumptions and licenses are audited.
+
+Do not create freebsd-xnu or RavynOS-xnu forks of xnulinux as a substitute for those distinct architectures. A future FreeBSD-native XNU effort would need its own scoped technical proposal; ravynOS should integrate through its native upstream project and build system.
