@@ -24,6 +24,6 @@ jobs:
       - name: Smoke-test JSON output
         run: |
           python3 scripts/xnulinux-host-profile.py \
-            --source-revision 0123456789abcdef \
+            --source-revision "$(git rev-parse HEAD)" \
             --output "$RUNNER_TEMP/xnulinux-host-profile.json"
           python3 -m json.tool "$RUNNER_TEMP/xnulinux-host-profile.json" >/dev/null
