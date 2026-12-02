@@ -92,3 +92,7 @@ Keep upstream component licenses intact. Do not copy/relicense mixed-license sou
 - Automatically loading kernel modules during ordinary CI.
 - Claiming x86_64, GPU, or other device support from detection alone.
 - Shipping macOS images or Apple proprietary components.
+
+## Host capability inventory
+
+The first executable integration is the non-privileged [`host inventory preflight`](host-inventory-preflight.md). It emits a BDFS-schema-compatible candidate profile bound to the exact source revision. It deliberately does not load modules, reserve memory, or claim build/boot/runtime support. Hardware-specific adapters and qualification tests remain separate implementation work.
