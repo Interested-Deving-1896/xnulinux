@@ -17,3 +17,5 @@ python3 scripts/bdfs-validate-manifests.py \
 ```
 
 **Important:** the generated profile is always `candidate`. A detected CPU feature, memory amount, or header directory does not prove that xnulinux builds, boots, or runs on that host. The 8 GiB XNU reservation is the documented reference reservation, not a memory reservation performed by this helper. GPU, DRM, storage, network, input and display qualification require separate adapter-specific tests and evidence.
+
+BDFS also maintains the authoritative inventory adapter at `scripts/bdfs-xnulinux-inventory.py` in the BDFS repository. Prefer that adapter for canonical platform profiles; this xnulinux helper is a local developer preflight convenience and follows the same schema contract.
