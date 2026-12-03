@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: Interested-Deving-1896/btrfs-dwarfs-framework
-          ref: db46aa2142a8a8d0fd42ac3237265f36ee64b56c
+          ref: 04d017a7839514149c31c3134819ebcc99f5b913
           path: bdfs-contract
           persist-credentials: false
       - name: Install profile schema validator
