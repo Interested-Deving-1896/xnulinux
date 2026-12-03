@@ -1,0 +1,45 @@
+name: Host Profile Preflight
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  host-profile-tests:
+    name: Read-only host profile tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - name: Check out the canonical BDFS capability schema
+        uses: actions/checkout@v6
+        with:
+          repository: Interested-Deving-1896/btrfs-dwarfs-framework
+          ref: 04d017a7839514149c31c3134819ebcc99f5b913
+          path: bdfs-contract
+          persist-credentials: false
+      - name: Install profile schema validator
+        run: python3 -m pip install --disable-pip-version-check jsonschema
+      - name: Run host profile unit tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Smoke-test JSON output
+        run: |
+          python3 scripts/xnulinux-host-profile.py \
+            --source-revision "$(git rev-parse HEAD)" \
+            --output "$RUNNER_TEMP/xnulinux-host-profile.json"
+          python3 -m json.tool "$RUNNER_TEMP/xnulinux-host-profile.json" >/dev/null
+      - name: Consume the BDFS profile contract
+        run: |
+          python3 scripts/xnulinux/consume-bdfs-profile.py \
+            --schema bdfs-contract/schemas/xnulinux-platform-capability.schema.json \
+            --profile "$RUNNER_TEMP/xnulinux-host-profile.json" \
+            --source-revision "$(git rev-parse HEAD)" \
+            --purpose inventory
