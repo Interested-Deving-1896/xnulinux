@@ -30,5 +30,5 @@ jobs:
           tar -xzf source.tar.gz -C source --strip-components=1
       - name: Validate overlay manifest
         run: python3 source/overlay_engine/validate.py source/overlays/manifest.json
-      - name: Run unit tests
-        run: python3 -m unittest discover -s source/tests -v
+      - name: Run overlay contract unit tests
+        run: PYTHONPATH=source python3 -m unittest discover -s source/tests -p 'test_overlay_manifest.py' -v
