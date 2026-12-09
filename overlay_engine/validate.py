@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Validate a Shared Overlay Engine manifest without building or executing targets."""
 import argparse
 import json
