@@ -40,6 +40,10 @@ host into the hosted Darwin userspace.*
 *Inside the hosted macOS on DGX Spark: About This Mac (`Chip: Unknown`, `7.80 GB` memory, `macOS Golden Gate 27.2`)
 alongside `sysctl machdep.cpu` (`ARM processor`, `hw.cpufamily: 0`, `hw.ncpu: 4`) and `hw.optional.arm`.*
 
+## Shared overlay model
+
+XnuLinux uses a common base contract with separate macOS, iOS, and iPadOS overlays. Shared XNU lineage does not imply identical platform boot flows, APIs, firmware, signing, or artifacts. macOS remains the only existing project target in this manifest; iOS and iPadOS are design-only. See [the Shared Overlay Engine contract](docs/shared-overlay-engine.md) and [the overlay manifest](overlays/manifest.json).
+
 ## How it works
 
 ```
