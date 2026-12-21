@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "family": "xnulinux",
+  "ies": {"repository": "Interested-Deving-1896/Incus-Engine-Subsystem", "architecture_pr": 26, "architecture_status": "draft_unmerged", "runtime_contract_pr": 17, "image_test_contract_pr": 19},
+  "adapter_status": "contract_only",
+  "production_enabled": false,
+  "source_sync_owner": "Interested-Deving-1896/fork-sync-all",
+  "targets": {
+    "macos": {"ies_component": "macos-toolkit", "adapter": "xnulinux-macos", "validation": "not_run", "production_enabled": false},
+    "ios": {"ies_component": null, "adapter": "xnulinux-ios", "availability": "blocked_dedicated_backend_and_device_evidence", "validation": "not_run", "production_enabled": false},
+    "ipados": {"ies_component": null, "adapter": "xnulinux-ipados", "availability": "blocked_dedicated_backend_and_device_evidence", "validation": "not_run", "production_enabled": false}
+  }
+}
