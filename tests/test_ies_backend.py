@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 import json
 import pathlib
 import unittest
@@ -14,11 +15,10 @@ class IESBackendManifestTests(unittest.TestCase):
         self.assertEqual(data["ies"]["architecture_status"], "draft_unmerged")
         self.assertEqual(data["adapter_status"], "contract_only")
         self.assertIs(data["production_enabled"], False)
-        self.assertEqual(set(data["targets"]), set(["macos","ios","ipados"]))
+        self.assertEqual(set(data["targets"]), {"macos", "ios", "ipados"})
         for target in data["targets"].values():
             self.assertEqual(target["validation"], "not_run")
             self.assertIs(target["production_enabled"], False)
-        
 
 
 if __name__ == "__main__":
