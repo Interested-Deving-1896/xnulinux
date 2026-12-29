@@ -1,0 +1,54 @@
+{
+  "contract_version": 1,
+  "engine": "bidirectional-base-overlay-sync",
+  "family": "xnulinux",
+  "mode": "proposal_only",
+  "promotion": "pull_request_review_required",
+  "change_id": "required_stable_origin_id",
+  "lineage": "preserve_across_derived_proposals",
+  "directions": {
+    "base_to_overlay": "candidate_pr_per_eligible_overlay",
+    "overlay_to_base": "candidate_pr_if_generalizable",
+    "overlay_to_overlay": "prohibited_directly_route_via_base"
+  },
+  "classifications": [
+    "base_shared",
+    "overlay_specific",
+    "candidate_shared",
+    "security_sensitive",
+    "documentation_only"
+  ],
+  "gates": {
+    "immutable_provenance": true,
+    "explicit_capability_compatibility": true,
+    "exclusions_enforced": true,
+    "license_review_when_applicable": true,
+    "conflict_stops_propagation": true,
+    "target_validation_required": true,
+    "unknown_capabilities_fail_closed": true,
+    "no_auto_merge": true,
+    "no_force_push": true,
+    "artifact_isolation": true,
+    "idempotent_change_lineage": true
+  },
+  "overlays": [
+    {
+      "id": "macos",
+      "enabled_for_fanout": true,
+      "direct_sibling_sync": false,
+      "validation": "not_run"
+    },
+    {
+      "id": "ios",
+      "enabled_for_fanout": true,
+      "direct_sibling_sync": false,
+      "validation": "not_run"
+    },
+    {
+      "id": "ipados",
+      "enabled_for_fanout": true,
+      "direct_sibling_sync": false,
+      "validation": "not_run"
+    }
+  ]
+}
